@@ -190,6 +190,48 @@
       return sec('<div class="note">' + rich(b.text) + "</div>");
     },
 
+    /* 시험 개요 — 기출분석 전용 */
+    examinfo: function (b) {
+      var items = arr(b.items).map(function (x) {
+        return '<div class="ei"><span class="l">' + esc(x.label) + '</span>' +
+          '<span class="v">' + rich(x.value) + "</span></div>";
+      }).join("");
+      return sec(head(b) + '<div class="einfo">' + items + "</div>" +
+        (b.note ? '<div class="tbl-note">' + rich(b.note) + "</div>" : ""));
+    },
+
+    /* 일정표 — 이벤트 전용 */
+    schedule: function (b) {
+      var items = arr(b.items).map(function (x) {
+        return '<div class="sch"><div class="when">' + rich(x.when) + "</div>" +
+          '<div class="what">' + rich(x.what) +
+          (x.note ? "<small>" + rich(x.note) + "</small>" : "") + "</div></div>";
+      }).join("");
+      return sec(head(b) + '<div class="schs">' + items + "</div>" +
+        (b.foot ? '<div class="tbl-note">' + rich(b.foot) + "</div>" : ""));
+    },
+
+    /* 정원·마감 — 이벤트 전용. 자료에 있을 때만 AI 가 넣는다 */
+    capacity: function (b) {
+      var bits = "";
+      if (b.total) bits += '<div class="cap-i"><b>' + esc(b.total) + "</b><span>정원</span></div>";
+      if (b.left) bits += '<div class="cap-i hi"><b>' + esc(b.left) + "</b><span>남은 자리</span></div>";
+      if (b.deadline) bits += '<div class="cap-i"><b>' + esc(b.deadline) + "</b><span>마감</span></div>";
+      return sec(head(b) + '<div class="cap">' + bits + "</div>" +
+        (b.note ? '<div class="tbl-note">' + rich(b.note) + "</div>" : ""));
+    },
+
+    /* 신청 방법 — 이벤트 전용 */
+    apply: function (b) {
+      var items = arr(b.items).map(function (x, i) {
+        return '<div class="ap"><div class="n">' + (i + 1) + "</div><div>" +
+          "<h3>" + rich(x.title) + "</h3>" + (x.desc ? "<p>" + rich(x.desc) + "</p>" : "") +
+          "</div></div>";
+      }).join("");
+      return sec(head(b) + '<div class="aps">' + items + "</div>" +
+        (b.foot ? '<div class="tbl-note">' + rich(b.foot) + "</div>" : ""));
+    },
+
     /* 전화 CTA */
     cta: function (b, c) {
       var ph = b.phone || c.phone;

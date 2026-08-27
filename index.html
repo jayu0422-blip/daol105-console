@@ -13,6 +13,8 @@
 <script src="landing-css.js"></script>
 <script src="landing-blocks.js"></script>
 <script src="landing-prompt.js"></script>
+<script src="landing-tracks.js"></script>
+<script src="landing-honesty.js"></script>
 <style>
 :root{
   --navy:#0f2038; --navy2:#16304f; --gold:#c8a24a; --gold2:#e3c877;
@@ -135,6 +137,29 @@ kbd{background:var(--cream2);border:1px solid var(--line);border-radius:5px;padd
 #cardStage .foot{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-top:28px;border-top:1.5px solid var(--cline)}
 #cardStage .footL{font-size:23px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
 #cardStage .footR{font-size:23px;font-weight:500;color:var(--ink-soft);letter-spacing:.01em;font-feature-settings:"tnum" 1}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
+.trk{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 15px;
+  cursor:pointer;font:inherit;transition:.14s;min-height:64px}
+.trk b{display:block;font-size:14.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.trk small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.55;font-weight:600}
+.trk:hover{border-color:var(--gold)}
+.trk.on{border-color:var(--navy);background:#F7F9FC;box-shadow:0 3px 12px -4px rgba(15,32,56,.32)}
+.trk.on small{color:var(--navy)}
+.audit{border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:13.5px;line-height:1.75}
+.audit.ok{background:#ECFDF5;border:1px solid #A7F3D0}
+.audit.warn{background:#FFFBEB;border:1px solid #FDE68A}
+.audit.stop{background:#FEF2F2;border:1px solid #FECACA}
+.audit h4{margin:0 0 9px;font-size:14.5px;font-weight:800;color:var(--navy)}
+.audit ul{margin:0;padding-left:2px;list-style:none}
+.audit li{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-top:1px solid rgba(0,0,0,.06)}
+.audit li:first-child{border-top:0}
+.audit .lv{flex:0 0 auto;font-size:11px;font-weight:800;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.audit .lv.차단{background:#FEE2E2;color:#B42318}
+.audit .lv.위험{background:#FEE2E2;color:#B42318}
+.audit .lv.주의{background:#FEF3C7;color:#92400E}
+.audit .lv.확인{background:#E0E7FF;color:#3730A3}
+.audit .ms{flex:1;color:var(--navy);word-break:keep-all}
+.audit .foot{margin-top:10px;padding-top:9px;border-top:1px solid rgba(0,0,0,.08);font-size:12.5px;color:var(--muted)}
 </style>
   <link rel="stylesheet" href="mobile-fix.css?v=e768566c"/>
 </head>
@@ -158,13 +183,24 @@ kbd{background:var(--cream2);border:1px solid var(--line);border-radius:5px;padd
   <div class="step">
     <h2><span class="num">1</span> 원본 업로드 (강사 자료)</h2>
     <div class="body">
+      <div style="margin-bottom:16px">
+        <label class="fld">무엇을 알리는 글인가요?</label>
+        <div class="tracks" id="trackPick">
+          <button type="button" class="trk on" data-tk="subject" onclick="pickTrack('subject')">
+            <b>📗 과목·강사 안내</b><small>새 과목/강사를 알릴 때 · 학부모 설득</small></button>
+          <button type="button" class="trk" data-tk="exam" onclick="pickTrack('exam')">
+            <b>📊 기출분석 보고서</b><small>학교 지난 시험 분석 · 학교명이 제목에</small></button>
+          <button type="button" class="trk" data-tk="event" onclick="pickTrack('event')">
+            <b>🎪 학원 이벤트·특강</b><small>설명회·특강·모집 · 날짜와 신청법이 핵심</small></button>
+        </div>
+      </div>
       <div class="grid c3">
-        <div><label class="fld">강사명</label><input type="text" id="inTeacher" placeholder="예: 유용권"></div>
+        <div><label class="fld"><span id="lbTeacher">강사명</span></label><input type="text" id="inTeacher" placeholder="예: 유용권"></div>
         <div><label class="fld">과목</label>
           <select id="inSubject" onchange="suggestRepo()">
             <option>수학</option><option>영어</option><option>국어</option><option>과학</option><option>사회</option><option>관리형독서실</option>
           </select></div>
-        <div><label class="fld">대상 학교/학년</label><input type="text" id="inSchool" placeholder="예: 미사고·미강고 고1~2"></div>
+        <div><label class="fld"><span id="lbSchool">대상 학교/학년</span></label><input type="text" id="inSchool" placeholder="예: 미사고·미강고 고1~2"></div>
       </div>
       <div class="grid c2" style="margin-top:14px">
         <div><label class="fld">상담 전화</label>
@@ -178,7 +214,7 @@ kbd{background:var(--cream2);border:1px solid var(--line);border-radius:5px;padd
           <input type="text" id="inRepo" placeholder="daol105-math"></div>
       </div>
       <div style="margin-top:14px">
-        <label class="fld" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">블로그 초안 · 강사가 준 자료
+        <label class="fld" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span id="lbDraft">블로그 초안 · 강사가 준 자료</span>
           <label class="btn line sm" style="cursor:pointer;font-weight:600;margin:0">📎 파일 불러오기 (txt·docx·pdf·hwp·hwpx)
             <input type="file" id="draftFile" accept=".txt,.md,.csv,.rtf,.docx,.pdf,.hwp,.hwpx,.json" onchange="loadDraftFile(event)" style="display:none"></label>
           <span class="hint" style="margin:0">붙여넣기 또는 파일 둘 다 OK</span>
@@ -206,6 +242,7 @@ kbd{background:var(--cream2);border:1px solid var(--line);border-radius:5px;padd
   <div class="step hide" id="resultStep">
     <h2><span class="num">2</span> 1차 가공물 · 직접 수정 / AI 수정요청</h2>
     <div class="body">
+      <div id="auditBox" class="audit hide"></div>
       <div class="tabs">
         <div class="tab on" data-t="landing" onclick="switchTab('landing')">🖥 랜딩</div>
         <div class="tab" data-t="blog" onclick="switchTab('blog')">📝 블로그</div>
@@ -606,7 +643,9 @@ async function loadDraftFile(ev){
 function systemPrompt(){
   const rules = localStorage.getItem('houseRules') || DEFAULT_RULES;
   const draft = ($('inDraft') && $('inDraft').value) || '';
-  const gichul = /기출분석 · 강사 입력 자료|출제 분석|킬러문항|등급을 가른|서술형/.test(draft) ? ('\n\n'+BRAIN_GICHUL) : '';
+  /* 트랙을 직접 고르게 바꿨다. 예전처럼 본문 단어로 눈치껏 감지하지 않는다. */
+  const tk = (window.DaolTracks && window.DaolTracks[TRACK]) || window.DaolTracks.subject;
+  const gichul = TRACK === 'exam' ? ('\n\n' + BRAIN_GICHUL) : '';
   const thin = draft.replace(/\s/g,'').length < 300;   /* 강사 자료 없이 최소 정보만 넣은 경우 */
   return `당신은 대한민국 학원(다올105, 하남 미사) 인포데스크의 마케팅 카피라이터입니다.
 강사가 준 원본 자료로 4종 배포물을 만듭니다: (1) 설득구조 랜딩 (2) 네이버 블로그 (3) 인스타 (4) 유튜브. 카드뉴스 10장 문구도 만듭니다.${gichul}
@@ -653,10 +692,15 @@ function systemPrompt(){
 [하우스 규칙(항상 반영)]
 ${rules || '(없음)'}
 
+${window.DaolHonesty.rules}
+
 ${window.DaolLandingPrompt.spec}
+${(window.DaolTrackBlocks && window.DaolTrackBlocks[TRACK]) || ''}
+
+${tk.flow}
 ${thin ? window.DaolLandingPrompt.minimalHint : ''}
 [출력] 아래 JSON 스키마 하나만, 코드펜스 없이 순수 JSON으로. 한국어.
-${window.DaolLandingPrompt.schema}
+${window.DaolLandingPrompt.schema.replace(/\n}$/, window.DaolHonesty.schemaExtra + '\n}')}
 landing.blocks 는 12~16개. cardnews는 정확히 10개. headline엔 \\n 줄바꿈과 **강조** 사용 가능. big은 숫자 카드만, 아니면 "".`;
 }
 
@@ -720,7 +764,7 @@ async function generateAll(){
     const imgs = S.photos.slice(0,8).map(p=>p.url);
     const txt = await callClaude(systemPrompt(), userPrompt(), 8000, imgs);
     S.data = parseJSON(txt);
-    fillEditors(); renderAllPreviews(); buildTeacherMsg();
+    fillEditors(); renderAllPreviews(); buildTeacherMsg(); runAudit();
     try{ renderCards(); }catch(cardErr){ console.warn('card render failed', cardErr); }
     $('resultStep').classList.remove('hide');
     $('cardStep').classList.remove('hide');
@@ -742,7 +786,7 @@ function fillEditors(){
   if($('ed-cardnews')) $('ed-cardnews').value = JSON.stringify(S.data.cardnews||[],null,2);
 }
 function onEdit(sec){
-  try{ S.data[sec]=JSON.parse($('ed-'+sec).value); renderPreview(sec); if(sec==='blog') renderCards(); }
+  try{ S.data[sec]=JSON.parse($('ed-'+sec).value); renderPreview(sec); runAudit(); if(sec==='blog') renderCards(); }
   catch(e){ /* 편집 중 JSON 깨짐은 무시 */ }
 }
 function onEditCards(){
@@ -954,22 +998,78 @@ async function copyTeacher(){
 
 // 레포명 자동추천 (과목→daol105-xxx)
 const REPO_MAP={'수학':'math','영어':'english','국어':'gukeo','과학':'science','사회':'social','관리형독서실':'studyroom'};
+/* 트랙 — 무엇을 알리는 글인가. 기출분석·이벤트는 필요한 정보가 다르다. */
+var TRACK = 'subject';
+function pickTrack(k){
+  TRACK = k;
+  document.querySelectorAll('.trk').forEach(function(b){ b.classList.toggle('on', b.dataset.tk===k); });
+  var L = {
+    subject:{t:'강사명', s:'대상 학교/학년', d:'블로그 초안 · 강사가 준 자료',
+             ph:'강사가 준 소개글·수업방식·이력·성과(사실만)를 붙여넣으세요. 없으면 비워 두셔도 됩니다.',
+             sp:'예: 미사고·미강고 고1~2'},
+    exam:   {t:'분석한 강사', s:'학교 · 학년 · 시험명', d:'기출분석 자료 (강사가 준 것)',
+             ph:'시험 범위·문항수·배점·출제 경향·등급을 가른 문항·우리 대비법을 붙여넣으세요. 문항 번호와 배점은 있는 그대로.',
+             sp:'예: 미사강변고 2학년 1학기 기말 영어'},
+    event:  {t:'담당 강사', s:'대상 (학년·학교)', d:'이벤트 내용 (일정·대상·비용)',
+             ph:'무엇을 · 언제(날짜·시간) · 누구에게 · 정원 · 비용 · 신청 방법을 적어 주세요. 비운 항목은 페이지에 넣지 않습니다.',
+             sp:'예: 중2~중3 · 미사고·미사강변고'}
+  }[k];
+  if(!L) return;
+  $('lbTeacher').textContent = L.t;
+  $('lbSchool').textContent  = L.s;
+  $('lbDraft').textContent   = L.d;
+  $('inDraft').placeholder   = L.ph;
+  $('inSchool').placeholder  = L.sp;
+  suggestRepo();   /* 자동으로 만든 주소일 때만 트랙에 맞춰 갱신된다 */
+}
+/* 생성 결과를 기계로 훑어 위험 신호를 띄운다. AI 를 믿지 않고 한 번 더 본다.
+   적대적 검증에서 나온 실패 사례(없는 학교 성향 창작 · 미정 수강료 확정 진술)를 겨냥한다. */
+function runAudit(){
+  var box = $('auditBox');
+  if(!box || !window.DaolHonesty) return;
+  var hits = [];
+  try{ hits = window.DaolHonesty.scan(S.data, ($('inDraft')&&$('inDraft').value)||''); }
+  catch(e){ hits = [{lv:'주의', msg:'검수 중 오류: '+e.message}]; }
+  box.classList.remove('hide','ok','warn','stop');
+  if(!hits.length){
+    box.classList.add('ok');
+    box.innerHTML = '<h4>✅ 자동 검수 통과</h4>'
+      + '<div class="foot">금칙 표현·지어낸 이름·미확정 항목이 발견되지 않았습니다. '
+      + '그래도 <b>사람 눈으로 한 번 더</b> 읽어 보세요.</div>';
+    return;
+  }
+  var stop = hits.some(function(h){ return h.lv==='차단'; });
+  var risk = hits.some(function(h){ return h.lv==='위험'; });
+  box.classList.add(stop||risk ? 'stop' : 'warn');
+  box.innerHTML = '<h4>' + (stop ? '⛔ 이대로 배포하면 안 됩니다'
+      : risk ? '⚠️ 고칠 것이 있습니다' : '📋 확인해 주세요') + '</h4>'
+    + '<ul>' + hits.map(function(h){
+        return '<li><span class="lv '+h.lv+'">'+h.lv+'</span><span class="ms">'+esc(h.msg)+'</span></li>';
+      }).join('') + '</ul>'
+    + '<div class="foot">「차단」·「위험」은 <b>학원이 법적 책임을 지는 항목</b>입니다. '
+    + '고치거나 그 줄을 빼고 배포하세요. 확실하지 않으면 원장님께 물어보세요.</div>';
+}
 function onPhonePick(){
   const sel=$('inPhone2'), inp=$('inPhone');
   if(sel.value==='__etc'){ inp.style.display=''; inp.focus(); }
   else { inp.style.display='none'; inp.value=sel.value; }
 }
 /* 레포명은 과목+월일로 만든다 — 같은 과목을 또 만들 때 기존 페이지를 덮어쓰지 않게. */
+/* 주소는 과목·트랙이 바뀌면 따라가야 한다. 과목을 과학으로 바꿨는데 주소가
+   daol105-math 로 남아 있으면 인포가 그대로 배포해 엉뚱한 주소가 된다.
+   단, 사용자가 손으로 고친 값은 덮지 않는다(auto 표시로 구분). */
 function suggestRepo(){
   const r=$('inRepo');
-  if(r.value.trim()) return;
+  if(r.value.trim() && r.dataset.auto!=='1') return;
   const d=new Date(), mm=('0'+(d.getMonth()+1)).slice(-2), dd=('0'+d.getDate()).slice(-2);
-  r.value='daol105-'+(REPO_MAP[$('inSubject').value]||'landing')+'-'+mm+dd;
+  const tag = TRACK==='exam' ? 'exam' : TRACK==='event' ? 'event' : (REPO_MAP[$('inSubject').value]||'landing');
+  r.value='daol105-'+tag+'-'+mm+dd;
+  r.dataset.auto='1';
   updateLiveUrl();
 }
 
 // 레포명 바뀌면 URL 갱신
-document.addEventListener('DOMContentLoaded',()=>{ loadSettings(); suggestRepo(); $('inRepo').addEventListener('input',updateLiveUrl); });
+document.addEventListener('DOMContentLoaded',()=>{ loadSettings(); suggestRepo(); $('inRepo').addEventListener('input',function(){ this.dataset.auto=''; updateLiveUrl(); }); });
 </script>
 </body>
 </html>

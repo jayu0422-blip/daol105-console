@@ -201,6 +201,40 @@ table.mx td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
 .faq details[open] summary{color:var(--gold3)}
 .faq .a{padding:0 22px 20px;font-size:14.5px;color:var(--body);line-height:1.9;word-break:keep-all}
 
+/* ── 시험 개요 (기출분석) ──────────────────── */
+.einfo{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:6px 22px;box-shadow:var(--sh)}
+.ei{display:flex;gap:14px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line2)}
+.ei:last-child{border-bottom:0}
+.ei .l{flex:0 0 92px;font-size:13px;font-weight:800;color:var(--gold3)}
+.ei .v{flex:1;font-size:14.5px;color:var(--ink);line-height:1.75;word-break:keep-all;font-weight:600}
+
+/* ── 일정표 (이벤트) ───────────────────────── */
+.schs{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:6px 22px;box-shadow:var(--sh)}
+.sch{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line2)}
+.sch:last-child{border-bottom:0}
+.sch .when{font-size:14px;font-weight:800;color:var(--navy);line-height:1.6;word-break:keep-all}
+.sch .what{font-size:14.5px;color:var(--body);line-height:1.75;word-break:keep-all}
+.sch .what small{display:block;font-size:12.5px;color:var(--mut);margin-top:4px}
+
+/* ── 정원·마감 (이벤트) ────────────────────── */
+.cap{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.cap-i{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 14px;
+  text-align:center;box-shadow:var(--sh)}
+.cap-i.hi{border-color:var(--gold);background:linear-gradient(160deg,#fff,#FFFBF0)}
+.cap-i b{display:block;font-family:"Nanum Myeongjo",serif;font-size:30px;font-weight:800;color:var(--navy);
+  line-height:1;letter-spacing:-.03em}
+.cap-i.hi b{color:var(--gold3)}
+.cap-i span{display:block;font-size:12.5px;font-weight:800;color:var(--mut);margin-top:9px}
+
+/* ── 신청 방법 (이벤트) ────────────────────── */
+.aps{display:grid;gap:11px}
+.ap{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px 22px;
+  display:grid;grid-template-columns:36px 1fr;gap:15px;align-items:start;box-shadow:var(--sh)}
+.ap .n{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#2A2010;display:grid;place-items:center;font-weight:800;font-size:15px}
+.ap h3{margin:6px 0 5px;font-size:16px;color:var(--navy);font-weight:800;word-break:keep-all}
+.ap p{margin:0;font-size:14px;color:var(--body);line-height:1.8;word-break:keep-all}
+
 /* ── CTA ──────────────────────────────────── */
 .cta{background:var(--paper);text-align:center}
 .cta .big{font-family:"Nanum Myeongjo",serif;font-size:25px;color:var(--navy);font-weight:800;
@@ -248,6 +282,9 @@ footer b{color:var(--gold2)}
   .prof li{text-align:left}
   .prof ul{width:100%}
   .cmp{grid-template-columns:1fr}
+  .sch{grid-template-columns:1fr;gap:5px}
+  .ei{flex-direction:column;gap:4px}
+  .ei .l{flex:none}
   .scta span{display:none}
 }
 @media(max-width:360px){
