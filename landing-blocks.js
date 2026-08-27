@@ -221,14 +221,32 @@
         (b.note ? '<div class="tbl-note">' + rich(b.note) + "</div>" : ""));
     },
 
-    /* 신청 방법 — 이벤트 전용 */
-    apply: function (b) {
+    /* 신청 방법 — 이벤트 전용.
+       form 이 있으면 문자 앱을 양식까지 채워서 열어 준다.
+       학부모가 무엇을 적어야 하는지 몰라 되묻는 일이 가장 흔한 마찰이다. */
+    apply: function (b, c) {
       var items = arr(b.items).map(function (x, i) {
         return '<div class="ap"><div class="n">' + (i + 1) + "</div><div>" +
           "<h3>" + rich(x.title) + "</h3>" + (x.desc ? "<p>" + rich(x.desc) + "</p>" : "") +
           "</div></div>";
       }).join("");
-      return sec(head(b) + '<div class="aps">' + items + "</div>" +
+
+      var sms = "";
+      if (b.form) {
+        var ph = (b.phone || c.phone || "").replace(/[^0-9]/g, "");
+        var body = encodeURIComponent(b.form);
+        sms = '<div class="smsbox">' +
+          '<div class="smsh">문자에 이렇게만 적어 주세요</div>' +
+          '<pre class="smsf" id="smsForm">' + esc(b.form) + "</pre>" +
+          '<div class="smsb">' +
+            '<a class="sb go" href="sms:' + esc(ph) + '?&body=' + body + '">💬 문자 앱 열기</a>' +
+            '<button type="button" class="sb" onclick="daolCopyForm(this)">📋 양식 복사</button>' +
+            '<a class="sb" href="tel:' + esc(b.phone || c.phone) + '">☎ 전화로 신청</a>' +
+          "</div>" +
+          '<div class="smsn">「문자 앱 열기」를 누르면 위 양식이 채워진 채로 문자 창이 열립니다.</div>' +
+          "</div>";
+      }
+      return sec(head(b) + '<div class="aps">' + items + "</div>" + sms +
         (b.foot ? '<div class="tbl-note">' + rich(b.foot) + "</div>" : ""));
     },
 
@@ -279,7 +297,7 @@
       '<div class="scta"><span>' + esc(ctx.teacher || ctx.academy || "다올105") +
       (ctx.subject ? " · " + esc(ctx.subject) : "") + "</span>" +
       '<a href="tel:' + ph + '">☎ 지금 상담하기</a></div>' +
-      "<scr" + "ipt>(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){" +
+      "<scr" + "ipt>window.daolCopyForm=function(b){var t=document.getElementById('smsForm');if(!t)return;navigator.clipboard.writeText(t.textContent).then(function(){if(!b.dataset.o)b.dataset.o=b.textContent;b.textContent='✓ 복사됨';setTimeout(function(){b.textContent=b.dataset.o},1600)})};(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){" +
       "if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.12});" +
       "document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});})();<\/scr" + "ipt>" +
       "</body></html>";

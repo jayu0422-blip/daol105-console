@@ -235,6 +235,21 @@ table.mx td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
 .ap h3{margin:6px 0 5px;font-size:16px;color:var(--navy);font-weight:800;word-break:keep-all}
 .ap p{margin:0;font-size:14px;color:var(--body);line-height:1.8;word-break:keep-all}
 
+/* ── 문자 신청 양식 ────────────────────────── */
+.smsbox{margin-top:14px;background:var(--white);border:1.5px solid var(--gold);border-radius:18px;
+  padding:20px 20px 17px;box-shadow:var(--sh)}
+.smsh{font-size:13px;font-weight:800;color:var(--gold3);margin-bottom:11px}
+.smsf{margin:0 0 14px;background:var(--paper);border:1px solid var(--line2);border-radius:12px;
+  padding:16px 17px;font-family:Pretendard,-apple-system,sans-serif;font-size:14.5px;line-height:2;
+  color:var(--ink);white-space:pre-wrap;word-break:keep-all;font-weight:600}
+.smsb{display:flex;gap:8px;flex-wrap:wrap}
+.sb{flex:1 1 130px;text-align:center;font-family:inherit;font-size:14px;font-weight:800;
+  color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:11px;
+  padding:13px 12px;cursor:pointer;text-decoration:none;min-height:48px;
+  display:inline-flex;align-items:center;justify-content:center}
+.sb.go{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2A2010;border-color:var(--gold)}
+.smsn{font-size:12px;color:var(--mut);margin-top:11px;line-height:1.7;word-break:keep-all}
+
 /* ── CTA ──────────────────────────────────── */
 .cta{background:var(--paper);text-align:center}
 .cta .big{font-family:"Nanum Myeongjo",serif;font-size:25px;color:var(--navy);font-weight:800;

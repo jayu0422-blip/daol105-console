@@ -66,5 +66,10 @@ examinfo  {type,title,items:[{label,value}],note}   시험 개요 — 범위·�
   event: `
 schedule  {type,title,items:[{when,what,note}],foot} 일정표 — 날짜·시간과 내용.
 capacity  {type,title,total,left,deadline,note}      정원·마감. 자료에 있을 때만 쓴다.
-apply     {type,title,items:[{title,desc}],foot}     신청 방법 단계.`
+apply     {type,title,items:[{title,desc}],form,phone,foot}  신청 방법 단계.
+          form 에 학부모가 문자에 적을 양식을 넣으면 문자 앱이 그 내용으로 열린다.
+          예: "[진단고사 신청]
+학생 이름 :
+학교 / 학년 :
+보호자 연락처 :"`
 };
