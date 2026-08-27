@@ -140,11 +140,39 @@ window.DaolHonesty = {
       }
     });
 
-    /* ⑦ 사람 이름 + 성적이 함께 나오면 개인정보 */
+    /* ⑦ src 대조 — 리디자인 1.5 의 section.source 를 우리 방식으로 가져왔다.
+       블록마다 원본 근거를 적게 하고, 그 근거가 **실제로 원본에 있는지** 되짚는다.
+       근거를 지어내면 여기서 걸린다. */
+    var noSrc = [], fakeSrc = [];
+    bl.forEach(function (b, i) {
+      var name = b.type + (b.title ? " «" + String(b.title).slice(0, 14) + "»" : "");
+      var sv = String(b.src || "").trim();
+      if (!sv) { noSrc.push(name); return; }
+      if (sv === "시스템") return;                       /* 전화·주소 등 공통 정보 */
+      if (!src) return;
+      /* 근거 인용문의 3자 이상 어절이 원본에 하나도 없으면 지어낸 것이다 */
+      var w = (sv.match(/[가-힣]{3,}/g) || []);
+      if (w.length && !w.some(function (x) { return src.indexOf(x) >= 0; })) fakeSrc.push(name);
+    });
+    if (noSrc.length) out.push({ lv: "확인", msg: "근거(src)가 비어 있는 블록 " + noSrc.length + "개: " +
+      noSrc.slice(0, 5).join(", ") + " — 강사 자료 어디에서 나온 내용인지 확인하세요." });
+    if (fakeSrc.length) out.push({ lv: "위험", msg: "근거로 적은 인용문이 강사 자료에 없습니다: " +
+      fakeSrc.slice(0, 4).join(", ") + " — 근거까지 지어낸 것일 수 있습니다." });
+
+    /* ⑧ 표는 행마다 근거 */
+    bl.filter(function (b) { return b.type === "table"; }).forEach(function (b) {
+      var rows = b.rows || [], rs = b.row_src || [];
+      if (rows.length && rs.length < rows.length) {
+        out.push({ lv: "확인", msg: "표 «" + (b.title || "제목 없음") + "» 의 " +
+          (rows.length - rs.length) + "개 행에 근거가 없습니다. 그 행을 빼거나 근거를 확인하세요." });
+      }
+    });
+
+    /* ⑨ 사람 이름 + 성적이 함께 나오면 개인정보 */
     var nm = txt.match(/[가-힣]{2,4}\s*(학생|군|양)/g);
     if (nm) out.push({ lv: "차단", msg: "학생 이름 «" + nm[0] + "» 이 원고에 있습니다. 실명은 쓸 수 없습니다." });
 
-    /* ⑥ 확인 필요 목록 */
+    /* ⑩ 확인 필요 목록 */
     var nc = (data && data.needs_check) || [];
     if (nc.length) out.push({ lv: "확인", msg: "원장·강사 확인 필요 " + nc.length + "건: " + nc.slice(0, 6).join(" / ") });
 

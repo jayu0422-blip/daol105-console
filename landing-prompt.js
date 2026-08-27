@@ -8,6 +8,15 @@ window.DaolLandingPrompt = {
 
   /* 블록 사양 — 시스템 프롬프트에 그대로 들어간다 */
   spec: `
+[모든 블록에 근거를 적는다 — src 필드]
+블록마다 **"src"** 필드를 넣는다. 그 블록 내용의 **강사 원본 근거**를 원문에서 그대로 인용한다.
+  · 원본 문장을 20자 안팎으로 잘라 넣는다. 요약하지 말고 **있는 그대로**.
+  · 근거가 없으면 그 블록을 만들지 않는다. src 를 지어내는 것은 최악이다.
+  · 학원 공통 정보(전화·주소·상호)나 일반 상식은 "시스템" 이라고 적는다.
+  · 표(table)는 **행마다** 근거가 필요하다. 근거 없는 행은 통째로 뺀다.
+    → row_src 배열에 각 행의 근거를 같은 순서로 넣는다.
+이 필드는 페이지에 보이지 않는다. 인포데스크가 검수할 때만 쓴다.
+
 [랜딩 = 블록 배열] landing.blocks 에 아래 블록을 **12~16개** 골라 순서대로 넣는다.
 같은 블록을 두 번 써도 된다(비유 2개, 표 2개 등). 자료에 근거가 없는 블록은 넣지 않는다.
 
@@ -24,7 +33,7 @@ compare   {type,kicker,title,left_title,right_title,left_items:[],right_items:[]
           왼쪽=흔한 방식, 오른쪽=다올105. 각 3~5개.
 steps     {type,title,sub,items:[{title,desc}]}                 3~5단계.
 cards     {type,kicker,title,items:[{icon,title,desc}]}         방식·특징 3~6개. icon 은 이모지 1개.
-table     {type,title,sub,headers:[],rows:[[]],note}            학교별·학년별 비교.
+table     {type,src,title,sub,headers:[],rows:[[]],row_src:[],note}  학교별·학년별 비교. row_src 는 행마다 근거.
 profile   {type,kicker,title,name,role,photo,items:[],say}      강사. items 는 이력(자료 그대로).
 courses   {type,title,items:[{name,target,time,fee}],note}      개설 강좌.
 coupon    {type,label,text,cond}                                혜택.
@@ -49,7 +58,7 @@ hero → hook(공감) → checklist 또는 types(진단) → analogy(원인) →
 
   /* 출력 스키마 — 기존 blog/instagram/youtube/cardnews 는 그대로 두고 landing 만 바꾼다 */
   schema: `{
- "landing":{"page_title":"","meta_description":"","blocks":[{"type":"hero","badge":"","headline":"","sub":""}]},
+ "landing":{"page_title":"","meta_description":"","blocks":[{"type":"hero","src":"원본 근거 인용","badge":"","headline":"","sub":""}]},
  "blog":{"title":"","body":"소제목(h2/h3)과 문단으로 구성, 이미지 배치는 [사진1] 처럼 표기","hashtags":["",""],"cautions":["",""],"seo_notes":["",""]},
  "instagram":{"caption":"","hashtags":["",""]},
  "youtube":{"title":"","post":"","hashtags":["",""],"pinned_comment":""},
