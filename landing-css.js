@@ -291,6 +291,22 @@ footer b{color:var(--gold2)}
   .hero h1{font-size:25px}
   .sec-h{font-size:20px}
 }
+/* ── 인쇄·PDF 저장 ──────────────────────────
+   리디자인 마법사에 넣을 원본으로 쓰려고 PDF 로 뽑는다.
+   스크롤 페이드인(.reveal)이 opacity:0 이라 그대로 인쇄하면 백지가 나온다. */
+@media print{
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .scta{display:none!important}
+  body{padding-bottom:0;background:#fff}
+  section{padding:34px 0;break-inside:avoid}
+  .hero{break-after:avoid}
+  .faq details{open:true}
+  .faq .a{display:block!important}
+  .type,.card,.stat,.cmp-col,.prof,.course,.coupon,.checks,.einfo,.schs,.aps{break-inside:avoid}
+  .tblwrap{overflow:visible}
+  table.mx{min-width:0}
+  a[href^="tel:"]{text-decoration:none}
+}
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
 }

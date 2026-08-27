@@ -353,6 +353,7 @@ kbd{background:var(--cream2);border:1px solid var(--line);border-radius:5px;padd
           <p class="muted" style="margin:8px 0">깃허브 API로 즉시 push → <code id="liveUrl">github.io</code> 라이브. <b>공개·삭제불가</b>라 재확인 팝업이 뜹니다.</p>
           <div class="rowbtns">
             <button class="btn line sm" onclick="previewLandingHTML()">완성본 미리보기</button>
+        <button class="btn line sm" onclick="exportForWizard()">📄 리디자인용 PDF 뽑기</button>
             <button class="btn ok" onclick="askDeploy()">✅ 수정완료 배포</button>
           </div>
           <div class="status" id="deployStatus"></div>
@@ -1164,6 +1165,38 @@ function buildSrcBox(){
   box.className = 'srcbox';
   box.innerHTML = '<h5>📎 블록별 근거 — 강사 자료 어디서 나왔는지</h5>' + rows;
   host.appendChild(box);
+}
+/* ── 리디자인 마법사에 넣을 원본 PDF 만들기 ──────────────────
+   마법사는 '이미지 또는 PDF'를 원본으로 받는다. 우리 랜딩을 그대로 넘기면
+   마법사의 프롬프트 품질을 쓰면서 우리가 검수한 문구가 유지된다.
+   (마법사의 preserve 모드 = 원본 섹션 순서·문구 그대로 두고 디자인만) */
+function exportForWizard(){
+  var d = S.data && S.data.landing;
+  if(!d || !d.blocks || !d.blocks.length){ alert('먼저 1단계에서 「4종 자동 생성」을 눌러 주세요.'); return; }
+  var w = window.open('', '_blank');
+  if(!w){ alert('팝업이 막혀 있습니다. 주소창 오른쪽에서 팝업을 허용해 주세요.'); return; }
+  w.document.write(assembleLandingHTML());
+  w.document.close();
+  /* FAQ 는 details 라 접힌 채 인쇄된다. 전부 펴고 애니메이션을 끝낸 뒤 인쇄한다. */
+  var tries = 0;
+  var timer = w.setInterval(function(){
+    try{
+      var det = w.document.querySelectorAll('details');
+      det.forEach(function(x){ x.open = true; });
+      w.document.querySelectorAll('.reveal').forEach(function(x){ x.classList.add('on'); });
+      if(++tries > 6 || det.length){
+        w.clearInterval(timer);
+        w.setTimeout(function(){ w.focus(); w.print(); }, 700);
+      }
+    }catch(e){ w.clearInterval(timer); }
+  }, 350);
+  setTimeout(function(){
+    alert('새 창에서 인쇄 창이 열립니다.\n\n' +
+      '① 대상을 「PDF로 저장」으로 바꾸세요\n' +
+      '② 여백 = 없음, 「배경 그래픽」 체크\n' +
+      '③ 저장한 PDF 를 리디자인 마법사에 올리고 「원본 구성 유지」로 생성하세요\n\n' +
+      '이렇게 하면 우리가 검수한 문구는 그대로 두고 디자인만 새로 나옵니다.');
+  }, 500);
 }
 function onPhonePick(){
   const sel=$('inPhone2'), inp=$('inPhone');
