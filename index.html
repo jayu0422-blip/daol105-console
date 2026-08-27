@@ -217,7 +217,7 @@ kbd{background:var(--cream2);border:1px solid var(--line);border-radius:5px;padd
         <div><label class="fld"><span id="lbTeacher">강사명</span></label><input type="text" id="inTeacher" placeholder="예: 유용권"></div>
         <div><label class="fld">과목</label>
           <select id="inSubject" onchange="suggestRepo()">
-            <option>수학</option><option>영어</option><option>국어</option><option>과학</option><option>사회</option><option>관리형독서실</option>
+            <option>전과목</option><option>수학</option><option>영어</option><option>국어</option><option>과학</option><option>사회</option><option>관리형독서실</option>
           </select></div>
         <div><label class="fld"><span id="lbSchool">대상 학교/학년</span></label><input type="text" id="inSchool" placeholder="예: 미사고·미강고 고1~2"></div>
       </div>
@@ -1030,7 +1030,7 @@ async function copyTeacher(){
 }
 
 // 레포명 자동추천 (과목→daol105-xxx)
-const REPO_MAP={'수학':'math','영어':'english','국어':'gukeo','과학':'science','사회':'social','관리형독서실':'studyroom'};
+const REPO_MAP={'전과목':'all','수학':'math','영어':'english','국어':'gukeo','과학':'science','사회':'social','관리형독서실':'studyroom'};
 /* 트랙 — 무엇을 알리는 글인가. 기출분석·이벤트는 필요한 정보가 다르다. */
 var TRACK = 'subject';
 function pickTrack(k){

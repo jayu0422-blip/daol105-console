@@ -168,9 +168,16 @@ window.DaolHonesty = {
       }
     });
 
-    /* ⑨ 사람 이름 + 성적이 함께 나오면 개인정보 */
-    var nm = txt.match(/[가-힣]{2,4}\s*(학생|군|양)/g);
-    if (nm) out.push({ lv: "차단", msg: "학생 이름 «" + nm[0] + "» 이 원고에 있습니다. 실명은 쓸 수 없습니다." });
+    /* ⑨ 학생 실명 — '이런 학생', '우리 학생' 같은 일반 표현까지 잡으면 못 쓴다.
+       성씨로 시작하는 2~4자만 이름 후보로 본다. */
+    var SUR = "김이박최정강조윤장임한오서신권황안송류전홍고문양손배백허유남심노하곽성차주우구민";
+    var nm = (txt.match(/[가-힣]{2,4}\s*(학생|군|양)(?![가-힣])/g) || []).filter(function (x) {
+      var head = x.replace(/\s*(학생|군|양)$/, "");
+      if (head.length < 2 || head.length > 4) return false;
+      if (SUR.indexOf(head.charAt(0)) < 0) return false;              /* 성씨로 시작해야 이름 */
+      return !/^(이런|저런|그런|우리|저희|전체|모든|일부|해당|신입|재원|개별|타|각)/.test(head);
+    });
+    if (nm.length) out.push({ lv: "차단", msg: "학생 이름 «" + nm[0] + "» 이 원고에 있습니다. 실명은 쓸 수 없습니다." });
 
     /* ⑩ 확인 필요 목록 */
     var nc = (data && data.needs_check) || [];
