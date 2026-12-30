@@ -214,7 +214,7 @@ kbd{background:var(--cream2);border:1px solid var(--line);border-radius:5px;padd
         </div>
       </div>
       <div class="grid c3">
-        <div><label class="fld"><span id="lbTeacher">강사명</span></label><input type="text" id="inTeacher" placeholder="예: 유용권"></div>
+        <div><label class="fld"><span id="lbTeacher">강사명</span></label><input type="text" id="inTeacher" placeholder="예: 임결"></div>
         <div><label class="fld">과목</label>
           <select id="inSubject" onchange="suggestRepo()">
             <option>전과목</option><option>수학</option><option>영어</option><option>국어</option><option>과학</option><option>사회</option><option>관리형독서실</option>
@@ -486,7 +486,7 @@ const DEFAULT_RULES = `[다올105 홍보물 하우스 규칙]
 - 학부모 대상. 원장의 권위 + 따뜻함. 보이스피싱/과장광고 느낌 배제.
 
 ■ 강사·직책 표기(고정)
-- 유용권=수학 / 임결=수학과 원장 / 김영하=국어(국어과 원장) / 민귀홍=영어 / 황웅=자료 기준.
+- 임결=수학과 원장 / 김영하=국어(국어과 원장) / 민귀홍=영어 / 황웅=자료 기준.
 - 윤재영=학원 대표원장 / 이정관=수능 대표강사 / 정영주=관리형독서실 담임·입시컨설턴트.
 - 김영하 표지 3줄 고정: "김영하 원장 / 다올105 국어원장 / 밀크T 온라인 국어강사". '선생님' 표기·학평 출처 노출 금지.
 
@@ -694,7 +694,7 @@ function systemPrompt(){
 [과목·역할별 설득 훅 — 자료에 근거 있을 때만]
 - 국어(김영하 국어원장): 무범위 앞에서 무너지는 이유 → 독서 구조 독해·선지 분석력(통암기로 안 됨).
 - 영어(민귀홍): 통암기 필패 → 객관식 변별력·서술형 배제 학교 대비.
-- 수학(유용권 / 임결 수학과 원장): 표시만 남은 공부 → 앞 단원부터 정복·재출제·진짜 선행.
+- 수학(임결 수학과 원장): 표시만 남은 공부 → 앞 단원부터 정복·재출제·진짜 선행.
 - 관리형독서실(정영주 담임·입시컨설턴트): 스스로 강도를 못 내는 아이 → 담임 관리형 자기주도·컨설팅.
 - 대표원장(윤재영)·수능대표강사(이정관) 권위는 신뢰 근거로만, 과장 없이.
 - 학교/학년 나열보다 '아이 유형별 문제와 해결'을 앞세운다.
